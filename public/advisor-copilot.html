@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advisor Copilot · Working prototype</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#e8eef1;background:#0c1418;color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#164957 0,transparent 38%),#0c1418}.shell{max-width:1220px;margin:auto;padding:28px 28px 48px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #294047;padding-bottom:20px}.brand{font-weight:700;letter-spacing:-.03em}.brand span{color:#71d5c0}.top a{color:#b7c7cb;text-decoration:none;font-size:13px}.layout{display:grid;grid-template-columns:1.45fr .75fr;gap:22px;margin-top:26px}.panel{background:#101d22;border:1px solid #294047;border-radius:18px;box-shadow:0 24px 70px #0005;overflow:hidden}.conversation{display:flex;flex-direction:column;min-height:680px}.panel-head{padding:22px 24px;border-bottom:1px solid #294047;display:flex;justify-content:space-between;align-items:center}.eyebrow{color:#71d5c0;font:11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.panel-head h1{font-size:22px;margin:7px 0 0}.status{font-size:11px;color:#9db5b9;border:1px solid #31535b;padding:7px 10px;border-radius:999px}.messages{padding:26px;display:grid;gap:18px;flex:1}.msg{max-width:78%;padding:16px 18px;border-radius:14px;line-height:1.55;font-size:14px}.msg.user{justify-self:end;background:#245d68;color:#f0fbfb;border-bottom-right-radius:4px}.msg.ai{background:#17282e;border:1px solid #31505a;border-bottom-left-radius:4px}.msg small{display:block;color:#9ab3b7;font-size:11px;margin-bottom:8px}.evidence{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #31505a}.evidence b{color:#c9e5e3;font-size:12px}.evidence span{font-size:12px;color:#a8c0c3}.composer{padding:18px 22px;border-top:1px solid #294047;display:flex;gap:10px}.composer input{flex:1;background:#0b1519;border:1px solid #31505a;border-radius:10px;padding:13px;color:#fff;font:inherit}.composer button,.choice{border:0;background:#71d5c0;color:#0b1719;font-weight:700;border-radius:10px;padding:0 18px;cursor:pointer}.side{padding:22px}.side h2{font-size:16px;margin:6px 0 20px}.side section{padding:17px 0;border-top:1px solid #294047}.side section:first-of-type{border-top:0}.side h3{font-size:12px;color:#b9d0d3;margin:0 0 9px}.side p,.side li{color:#91a9ae;line-height:1.55;font-size:12px}.side ul{padding-left:18px;margin:0}.chip{display:inline-flex;padding:7px 9px;border-radius:7px;background:#19363c;color:#8fe3d0;font-size:11px;margin:3px}.choice{padding:10px 12px;margin-top:10px;background:transparent;border:1px solid #46747b;color:#b9e9e2;width:100%;text-align:left}.choice:hover{background:#18383e}.approved{display:none;margin-top:12px;color:#8fe3d0;font-size:12px}.approved.show{display:block}@media(max-width:850px){.layout{grid-template-columns:1fr}.conversation{min-height:600px}.side{order:-1}.msg{max-width:90%}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand">Signal <span>·</span> Advisor Copilot</div><a href="./#/work/advisor-copilot">View case study ↗</a></header>
+    <div class="layout">
+      <section class="panel conversation" aria-label="Advisor Copilot conversation">
+        <div class="panel-head"><div><div class="eyebrow">Client preparation</div><h1>Good morning, Maya</h1></div><div class="status">Human review on</div></div>
+        <div class="messages" id="messages">
+          <div class="msg user"><small>You</small>Help me prepare for a conversation with a client who is worried about retirement income.</div>
+          <div class="msg ai"><small>Copilot · Clarifying before I answer</small>Is the client asking about income stability, timing, or a specific account strategy?</div>
+          <div class="msg user"><small>You</small>Income stability over the next five years. Keep the recommendation conservative.</div>
+          <div class="msg ai"><small>Copilot · Evidence-backed draft</small>Based on the client’s current allocation and stated horizon, start with a conservative income review. I found two planning assumptions to check before sharing this with the client.
+            <div class="evidence"><b>Why this response</b><span>• Uses the five-year horizon you provided</span><span>• Keeps the recommendation within the conservative profile</span><span>• Does not change or send anything without your approval</span></div>
+            <button class="choice" id="approve">Review client-ready draft</button><div class="approved" id="approved">Draft opened for your review · Nothing has been sent.</div>
+          </div>
+        </div>
+        <form class="composer" id="composer"><input aria-label="Ask the copilot" placeholder="Ask about a client, plan, or next step…" /><button type="submit">Send</button></form>
+      </section>
+      <aside class="panel side"><div class="eyebrow">Behavior framework</div><h2>Designed to be useful without pretending to be certain.</h2><section><h3>Current state</h3><span class="chip">Clarify</span><span class="chip">Evidence visible</span><span class="chip">Approval required</span></section><section><h3>Trust signals</h3><ul><li>Explains why a follow-up question matters.</li><li>Separates generated guidance from source evidence.</li><li>Leaves consequential actions with the advisor.</li></ul></section><section><h3>Recovery path</h3><p>If evidence is incomplete, the copilot names the gap, asks for context, or hands the work back to the advisor.</p></section></aside>
+    </div>
+  </main>
+  <script>
+    const form=document.querySelector('#composer'),input=form.querySelector('input'),messages=document.querySelector('#messages');
+    form.addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;messages.insertAdjacentHTML('beforeend',`<div class="msg user"><small>You</small>${text.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</div><div class="msg ai"><small>Copilot · Ready to clarify</small>I can help with that. Before I suggest a next step, what client goal, timeframe, or constraint should I keep in view?</div>`);input.value='';messages.scrollTop=messages.scrollHeight});
+    document.querySelector('#approve').addEventListener('click',()=>document.querySelector('#approved').classList.add('show'));
+  </script>
+</body></html>
