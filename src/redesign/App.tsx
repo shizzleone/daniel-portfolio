@@ -890,14 +890,20 @@ function Home() {
             </button>
           </div>
         )}
-        <div className="archive-toggle-row">
+        <div className="bonus-prototype-card">
+          <img src="/assets/rapidbi/storybook-workbench.png" alt="Pando animated widget library" />
+          <div>
+            <span className="card-cat">Bonus prototype</span>
+            <h3>Pando</h3>
+            <p>366 animated React widgets with live previews, themes, documentation, and code view.</p>
+          </div>
           <a
             className="btn btn-mint archive-toggle-btn"
             href="./panora-demo/index.html"
             target="_blank"
             rel="noreferrer"
           >
-            Bonus prototype · Panora
+            Open Pando
             <Icon name="arrow-up-right" size={14} />
           </a>
         </div>

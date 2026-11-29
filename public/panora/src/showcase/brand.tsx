@@ -1,5 +1,5 @@
 /** The product's name, mark and store link, in one place. */
-export const PRODUCT = "Panora";
+export const PRODUCT = "Pando";
 export const VERSION = "v1.0";
 export const STORE_URL = "https://ui8.net/users/antuikit";
 
@@ -15,7 +15,7 @@ export const BRAND = "#fa5d19";
 const BRAND_P3 = "color(display-p3 0.980392 0.364706 0.098039)";
 
 /**
- * The Panora mark: two widget tiles that read as a "P". The stem follows the
+ * The Pando mark: two widget tiles that read as a "P". The stem follows the
  * text color, so it works on light and dark; the small tile is the brand orange.
  */
 export function Logo({ size = 20, className }: { size?: number; className?: string }) {
