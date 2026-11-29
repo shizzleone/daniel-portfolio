@@ -3505,7 +3505,7 @@ export const portfolioProjects: CaseStudyProject[] = [
       },
     ],
   },
-+  {
+  {
     id: "panora",
     index: "00",
     name: "Panora",
