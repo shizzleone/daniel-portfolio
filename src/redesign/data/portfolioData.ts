@@ -198,7 +198,7 @@ export const experienceTimeline = [
     codename: "Guided Advice Workspace",
     category: "Conversational AI · Advisor productivity",
     portfolioCategory: "Developer tools",
-    featured: true,
+    featured: false,
     summary: "A transparent conversational copilot that helps advisors prepare, investigate, and act without losing human judgment.",
     headlineStart: "Make complex advice feel ",
     headlineAccent: "clear, explainable, and human.",
@@ -325,7 +325,7 @@ export const portfolioProjects: CaseStudyProject[] = [
     codename: "Behavior-First Conversational AI",
     category: "Conversational AI · Wealth Management",
     portfolioCategory: "AI & Automation",
-    featured: true,
+    featured: false,
     summary:
       "Designing the behavior—not just the dialogue—of an agentic wealth advisor copilot with 3-tier autonomy, persona/tone switching, staleness recovery, and FINRA-compliant human gates.",
     headlineStart: "Designing AI behavior, ",
