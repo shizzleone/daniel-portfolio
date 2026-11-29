@@ -3505,6 +3505,87 @@ export const portfolioProjects: CaseStudyProject[] = [
       },
     ],
   },
++  {
+    id: "panora",
+    index: "00",
+    name: "Panora",
+    category: "Design systems · Animated widget library",
+    portfolioCategory: "Design systems",
+    featured: false,
+    summary:
+      "A source-backed widget library that makes animated dashboard patterns easy to browse, inspect, understand, and reuse.",
+    headlineStart: "Make every interface pattern ",
+    headlineAccent: "inspectable and reusable.",
+    lede:
+      "I shaped Panora as a living component gallery rather than a static catalog: teams can browse 366 animated widgets across 42 shelves, inspect responsive states, read documentation, and open the underlying code without leaving the experience.",
+    role: "Lead Product Designer · Design Systems",
+    team: "Product · Engineering · Accessibility / QA",
+    scope: "Widget architecture · Motion states · Documentation · Code view",
+    platform: "Responsive React showcase and source-backed component library",
+    heroImage: `${assetBase}rapidbi/storybook-workbench.png`,
+    secondaryImage: `${assetBase}rapidbi/canvas-commerce.png`,
+    liveUrl: "./panora-demo/index.html",
+    audienceTitle: "Product teams evaluating and reusing interface patterns",
+    audienceGoal:
+      "I want to see the interaction working, understand its behavior, and take the right implementation starting point with me.",
+    mandateTitle: "Turn a large widget inventory into a usable design-system workbench.",
+    mandateBody:
+      "The challenge was not simply to show more components. Panora needed to preserve the relationship between motion, responsive behavior, documentation, and source so designers and engineers could make confident reuse decisions.",
+    problemStatement:
+      "A screenshot-only catalog made animated states, responsive behavior, and implementation details difficult to evaluate. Teams had to jump between demos, docs, and source before they could decide whether a pattern fit.",
+    frictionTitle: "Static catalogs hide the behavior people need to judge.",
+    resolutionTitle: "A living gallery that connects preview, behavior, docs, and code.",
+    resolutionBody:
+      "Built the experience around progressive inspection: browse a shelf, open a widget, change its theme or viewport, read the guidance, and reveal the source when the pattern is understood.",
+    ownershipPillars: [
+      ["Information architecture", "Organized 366 widgets into 42 recognizable shelves so discovery starts with intent instead of a wall of components."],
+      ["Motion and state language", "Defined the moments that need to be seen—hover, loading, empty, success, error, and responsive transitions."],
+      ["Design-to-code continuity", "Kept live preview, documentation, and code view in one loop so reuse decisions remain grounded in implementation."],
+    ],
+    discoverySummary: "Mapped the component inventory, audited interaction states, and identified where preview, documentation, and source were breaking apart.",
+    discoveryMethods: [
+      ["Catalog audit", "Grouped the existing inventory by user intent, surface, and interaction model."],
+      ["State inventory", "Recorded motion, loading, empty, error, and responsive states that a still image could not communicate."],
+    ],
+    figmaNotes: [
+      { tone: "violet", tag: "Browse", text: "Find a pattern by shelf and intent, not by an arbitrary file name." },
+      { tone: "sky", tag: "Inspect", text: "See the interaction and responsive behavior before committing to reuse." },
+      { tone: "emerald", tag: "Reuse", text: "Move from a proven preview to documentation and source without losing context." },
+    ],
+    principles: [
+      ["Show behavior, not only shape", "Motion and state changes are part of the component contract."],
+      ["Progressive disclosure", "Keep the gallery calm, then reveal inspector, docs, and code at the moment they are useful."],
+      ["Source is part of the artifact", "A pattern is easier to trust when its implementation is available beside its preview."],
+    ],
+    journeySummary: "A four-step loop moves from finding a pattern to understanding it and taking it into a build.",
+    journeyFlow: [
+      { step: "01", stage: "Browse", actor: "Designer / Engineer", userGoal: "Find a promising widget quickly.", frictionEliminated: "Large undifferentiated component inventories.", uxResolution: "Shelves, search, and compact previews organize the gallery around intent.", engineeringContract: "Stable widget registry with category metadata.", touchpoints: ["Gallery", "Shelves", "Search"] },
+      { step: "02", stage: "Inspect", actor: "Designer / Engineer", userGoal: "Understand how the pattern behaves.", frictionEliminated: "Screenshots that hide motion and edge states.", uxResolution: "Live preview with viewport, theme, and interaction controls.", engineeringContract: "Widget props and state variants rendered in place.", touchpoints: ["Preview", "Theme switch", "Motion state"] },
+      { step: "03", stage: "Learn", actor: "Designer / Engineer", userGoal: "Confirm guidance and constraints.", frictionEliminated: "Docs separated from the working example.", uxResolution: "Contextual docs and notes stay adjacent to the running widget.", engineeringContract: "Docs metadata linked to widget definitions.", touchpoints: ["Docs", "Guidance", "Accessibility notes"] },
+      { step: "04", stage: "Reuse", actor: "Engineer", userGoal: "Start implementation with confidence.", frictionEliminated: "Copying from an opaque or outdated example.", uxResolution: "Reveal the source and copy the relevant implementation path.", engineeringContract: "Source view mapped to the rendered component.", touchpoints: ["Code view", "Copy", "Source link"] },
+    ],
+    wireframes: [
+      { id: "01", title: "Widget gallery", caption: "Shelves and search make a large inventory feel navigable.", layout: "grid" },
+      { id: "02", title: "Widget inspector", caption: "Preview, motion controls, and responsive states share one surface.", layout: "split" },
+      { id: "03", title: "Documentation view", caption: "Usage guidance and accessibility notes stay close to the example.", layout: "drawer" },
+      { id: "04", title: "Source view", caption: "The implementation is available without abandoning the context that motivated it.", layout: "dashboard" },
+    ],
+    architecturalPivot: { summary: "Move from a static component catalog to a source-backed inspection loop.", before: "Screenshot → separate docs → separate source", after: "Browse → inspect motion → read guidance → open code" },
+    engineeringSummary: "I partnered with engineering on the widget taxonomy, state coverage, and the contract between live previews, docs, and source views.",
+    collabTracks: [
+      { phase: "Product", title: "Prioritize the evaluation journey", detail: "Aligned on what people need to decide before they reuse a pattern.", deliverable: "Gallery and inspection model" },
+      { phase: "Engineering", title: "Make each preview truthful", detail: "Reviewed widget states, responsive behavior, and code-view relationships with implementation partners.", deliverable: "Source-backed widget contract" },
+      { phase: "Accessibility / QA", title: "Validate the system across states", detail: "Made focus, contrast, reduced motion, and empty/error states visible parts of the workbench.", deliverable: "State and accessibility checklist" },
+    ],
+    contractBridge: { figmaTitle: "Interaction model", codeTitle: "Widget contract", figmaSpecs: [["Preview states", "Default, hover, loading, empty, error, and success are designed as a set."], ["Responsive intent", "The component keeps its hierarchy as the viewport changes."]], codeSpecs: [["widgetProps", "Typed props drive the live preview and inspector."], ["sourceView", "The shown implementation stays linked to the rendered example."]] },
+    decisions: [
+      { title: "The gallery is a workbench", body: "Every preview is an invitation to inspect, not a dead thumbnail.", badge: "01 · Discover" },
+      { title: "Motion earns its place", body: "Animation communicates state and hierarchy rather than decorating the component.", badge: "02 · Motion" },
+      { title: "Code closes the loop", body: "The implementation is one step away when a pattern has earned reuse.", badge: "03 · Source" },
+    ],
+    outcomes: [["Catalog clarity", "366 widgets organized across 42 shelves and browsable by intent.", "Structured"], ["Behavior visibility", "Live animation, responsive states, themes, and inspector controls in context.", "Demonstrated"], ["Design-to-code continuity", "Documentation and source views stay connected to the component being evaluated.", "Reusable"]],
+  },
+// PANORA_INSERT
 ]
 
 const rawCatalog: {
