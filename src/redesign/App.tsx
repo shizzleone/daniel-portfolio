@@ -902,7 +902,7 @@ function Home() {
           </div>
           <a
             className="btn btn-mint archive-toggle-btn"
-            href="./panora-demo/index.html"
+            href="./pando-demo/index.html"
             target="_blank"
             rel="noreferrer"
           >
