@@ -4226,11 +4226,40 @@ html body .stage-about .stage-lede {
   transform: translateY(-2px);
   border-color: var(--tint-ink, var(--ink));
 }
-.bonus-prototype-card img {
+.bonus-prototype-thumb {
   width: 120px;
   height: 78px;
-  object-fit: cover;
   border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #17191d 0%, #292d35 55%, #fa5d19 180%);
+  color: #fff;
+}
+.bonus-thumb-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 42px;
+  border-radius: 9px;
+  background: #fa5d19;
+  font-weight: 800;
+  font-size: 24px;
+}
+.bonus-thumb-lines { display: grid; gap: 6px; flex: 1; }
+.bonus-thumb-lines i {
+  display: block;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.72);
+}
+.bonus-thumb-lines i:nth-child(2) { width: 76%; background: rgba(255,255,255,.4); }
+.bonus-thumb-lines i:nth-child(3) { width: 55%; background: rgba(255,255,255,.24); }
+@media (max-width: 640px) {
+  .bonus-prototype-thumb { width: 72px; height: 60px; padding: 8px; }
+  .bonus-thumb-mark { width: 27px; height: 38px; font-size: 18px; }
 }
 .bonus-prototype-card h3,
 .bonus-prototype-card p { margin: 3px 0 0; }

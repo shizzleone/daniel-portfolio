@@ -891,7 +891,10 @@ function Home() {
           </div>
         )}
         <div className="bonus-prototype-card">
-          <img src="/assets/rapidbi/storybook-workbench.png" alt="Pando animated widget library" />
+          <div className="bonus-prototype-thumb" role="img" aria-label="Pando animated widget library">
+            <span className="bonus-thumb-mark">P</span>
+            <span className="bonus-thumb-lines"><i /><i /><i /></span>
+          </div>
           <div>
             <span className="card-cat">Bonus prototype</span>
             <h3>Pando</h3>
