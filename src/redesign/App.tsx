@@ -890,6 +890,17 @@ function Home() {
             </button>
           </div>
         )}
+        <div className="archive-toggle-row">
+          <a
+            className="btn btn-mint archive-toggle-btn"
+            href="./panora-demo/index.html"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Bonus prototype · Panora
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        </div>
       </section>
 
       {/* EXPERIENCE & TOOLS */}
