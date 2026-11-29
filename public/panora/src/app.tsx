@@ -4,7 +4,7 @@ import { Activity, useEffect, useMemo, useState } from "react";
 import { type Category, categories, total, type WidgetEntry } from "@/catalog";
 import { cn } from "@/registry/antuikit/lib/utils";
 import { useAntuikitTheme } from "@/registry/antuikit/providers/antuikit-provider";
-import { Logo, PRODUCT, STORE_URL, VERSION } from "@/showcase/brand";
+import { Logo, PRODUCT, VERSION } from "@/showcase/brand";
 import { Docs } from "@/showcase/docs";
 import { HeroBento } from "@/showcase/hero";
 import { LazyWidget } from "@/showcase/lazy-widget";
@@ -174,14 +174,6 @@ function TopBar({ page, onPage }: { page: Page; onPage: (p: Page) => void }) {
             </button>
           ))}
         </div>
-        <a
-          href={STORE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex h-[30px] items-center rounded-lg bg-[var(--chip-bg)] px-3 text-[13px] font-medium text-[var(--chip-fg)] transition-transform active:scale-[0.97]"
-        >
-          Purchase
-        </a>
       </nav>
     </header>
   );

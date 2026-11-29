@@ -2,7 +2,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AntuikitProvider } from "@/registry/antuikit/providers/antuikit-provider";
 import { App } from "./app";
-import { BuyButton } from "./showcase/buy-button";
 import "./styles.css";
 
 // `?theme=light|dark|auto` opens in that theme (dark otherwise), for screenshots.
@@ -32,6 +31,5 @@ createRoot(root).render(
     <AntuikitProvider defaultMode={THEME}>
       <App />
     </AntuikitProvider>
-    <BuyButton />
   </StrictMode>,
 );

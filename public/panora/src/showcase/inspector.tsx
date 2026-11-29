@@ -1,6 +1,5 @@
 import {
   ArrowCounterclockwise16Regular,
-  ArrowUpRight16Regular,
   Checkmark16Regular,
   Copy16Regular,
   Dismiss20Regular,
@@ -11,7 +10,7 @@ import { useEffect, useState } from "react";
 import type { Picked } from "@/app";
 import { loadSource } from "@/catalog";
 import { cn } from "@/registry/antuikit/lib/utils";
-import { DEMO, PRODUCT, STORE_URL } from "./brand";
+import { DEMO, PRODUCT } from "./brand";
 import { highlight } from "./code-block";
 
 const SIZE_LABEL = { small: "Small · 1×1", medium: "Medium · 2×1", large: "Large · 2×2", xlarge: "Extra large · 4×2" };
@@ -181,16 +180,8 @@ function LockedSource() {
         <LockClosed16Regular className="text-tertiary" />
         <div className="mt-2.5 text-[14px] font-medium text-heading">Source comes with the kit</div>
         <p className="m-0 mt-1 max-w-[280px] text-[13px] leading-relaxed text-tertiary">
-          Every widget is one .tsx file you own and edit. Buy {PRODUCT} to get all of them.
+          Every widget is one .tsx file you own and edit.
         </p>
-        <a
-          href={STORE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-4 inline-flex h-8 items-center gap-1 rounded-lg bg-[var(--chip-bg)] pr-2.5 pl-3 text-[13px] font-medium text-[var(--chip-fg)] transition-transform active:scale-[0.97]"
-        >
-          Get {PRODUCT} on UI8 <ArrowUpRight16Regular />
-        </a>
       </div>
     </div>
   );
