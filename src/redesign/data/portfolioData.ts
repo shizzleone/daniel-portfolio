@@ -324,7 +324,7 @@ export const portfolioProjects: CaseStudyProject[] = [
     name: "Wealth Advisor Copilot",
     codename: "Behavior-First Conversational AI",
     category: "Conversational AI · Wealth Management",
-    portfolioCategory: "AI & Automation",
+    portfolioCategory: "Product & UX",
     featured: false,
     summary:
       "Designing the behavior—not just the dialogue—of an agentic wealth advisor copilot with 3-tier autonomy, persona/tone switching, staleness recovery, and FINRA-compliant human gates.",
@@ -3890,6 +3890,20 @@ const generatedMandates: Record<CaseStudyProject["portfolioCategory"], string> =
   "Content & web": "I organized the experience around audience intent, making the content hierarchy, entry points, and next actions easier to scan across responsive states.",
 }
 
+const catalogMandates: Record<string, string> = {
+  "dev-mode": "I unified API discovery, scoped credentials, live request simulation, and error recovery into one split-screen developer workspace.",
+  "citi-homepage": "I reorganized retail banking navigation around customer goals—Compare, Borrow, Save, and Advice—so first-time visitors choose with confidence.",
+  enta: "I consolidated Send, Receive, Buy, and Hold into one multi-currency flow with locked FX rates and transparent fees shown before confirmation.",
+  sendory: "I paired communication-purpose starter templates with a live block canvas and narrow-viewport preview so teams author campaigns without HTML guesswork.",
+  flownode: "I inserted an explicit AI plan review gate and human-approval telemetry between plain-language prompts and live node-graph execution.",
+  iretv: "I combined editorial film discovery with a Faith & Family suitability guide, upfront rental terms, and persistent watchlist continuity.",
+  pulse: "I built an exception-first settlement workspace comparing expected vs. settled payouts alongside live webhook delivery diagnostics.",
+  arca: "I structured personal finance tracking around calm, scannable balances, card controls, and quick-action money movement for mobile users on the go.",
+  interoly: "I connected barcode/SKU lookup, live stock thresholds, and multi-warehouse fulfillment actions so operators resolve orders without switching tools.",
+  urbandrive: "I simplified mobile vehicle comparison and protection tiers with transparent daily totals and zero-surprise reservation checkout.",
+  solshine: "I paired residential and commercial solar savings calculators with verified installation proof to turn curiosity into qualified consultations.",
+}
+
 const personaNames = [
   ["Alex Morgan", "Primary operator"],
   ["Taylor Reed", "Daily user"],
@@ -4596,7 +4610,7 @@ const generatedProjects: CaseStudyProject[] = rawCatalog.map((item) => {
     })),
   liveUrl: item.liveUrl,
   mandateTitle: customHead?.[2] ?? item.decisions[0]?.[0] ?? item.summary,
-  mandateBody: generatedMandates[item.portfolioCategory],
+  mandateBody: catalogMandates[item.id] ?? generatedMandates[item.portfolioCategory],
   secondaryImage: item.secondaryImage ?? screens[3],
   panoramaTitle: item.panoramaTitle ?? `${item.name} — Multi-Screen Interface System`,
   panoramaLabel: item.panoramaLabel ?? `${item.scope}`,

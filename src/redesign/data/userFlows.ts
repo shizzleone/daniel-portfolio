@@ -62,6 +62,35 @@ export const userFlows: Record<string, UserFlow> = {
       { id: "safe", label: "Compliance & Human Gate", nodes: ["draft", "finra", "gate", "end"] },
     ],
   },
+  arca: {
+    title: "From calm daily balance check to instant card control.",
+    summary:
+      "Arca answers three questions on load—what do I have, what changed, what’s next—while keeping the selected card visible above Freeze and Limit controls to prevent mistakes.",
+    lanes: ["Mobile User", "Arca App", "Card & Ledger"],
+    cols: 7,
+    nodes: [
+      { id: "start", type: "start", label: "Open Arca Home", col: 0, row: 0 },
+      { id: "balance", type: "system", label: "Show balance & recent activity", col: 1, row: 1 },
+      { id: "choice", type: "decision", label: "Pick primary action", col: 2, row: 0 },
+      { id: "card", type: "step", label: "Keep selected card visible", col: 3, row: 1 },
+      { id: "security", type: "system", label: "Toggle Freeze or spend limit", col: 4, row: 2 },
+      { id: "activity", type: "step", label: "Inspect full Activity & budgets", col: 4, row: 1 },
+      { id: "end", type: "end", label: "Confirmed state feedback", col: 6, row: 2 },
+    ],
+    edges: [
+      { from: "start", to: "balance" },
+      { from: "balance", to: "choice" },
+      { from: "choice", to: "card", label: "Card" },
+      { from: "card", to: "security" },
+      { from: "choice", to: "activity", label: "Spend" },
+      { from: "security", to: "end" },
+      { from: "activity", to: "end" },
+    ],
+    paths: [
+      { id: "card", label: "Card Security & Freeze", nodes: ["start", "balance", "choice", "card", "security", "end"] },
+      { id: "activity", label: "Daily Balance & Activity", nodes: ["start", "balance", "choice", "activity", "end"] },
+    ],
+  },
   fingsight: {
     title: "From a flagged anomaly to an approved action.",
     summary:
