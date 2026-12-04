@@ -313,6 +313,248 @@ export const toolStack = [
 
 export const portfolioProjects: CaseStudyProject[] = [
   {
+    id: "opay",
+    tldr: {
+      problem: "Mobile banking users in high-volume markets faced slow legacy bank transfers, unclear fee breakdowns, and buried card security controls.",
+      bet: "Lead the native iOS & mobile experience around Apple HIG ergonomics: 1-tap primary transfers, inline recipient verification before payment, and instant card freeze controls.",
+      proof: "Shipped OPay: Beyond Banking on the Apple App Store (ID 1463776084) spanning transfers, airtime/bills, OWealth savings, and physical/virtual cards.",
+    },
+    liveUrl: "./opay-prototype/index.html",
+    index: "00",
+    name: "OPay: Beyond Banking",
+    codename: "OPay Native iOS App",
+    category: "Fintech · Native iOS & Mobile Payments",
+    portfolioCategory: "Mobile",
+    featured: true,
+    summary:
+      "Lead Designer for OPay's flagship native iOS experience—unifying instant bank transfers, bill payments, OWealth daily interest savings, and physical/virtual debit card controls.",
+    headlineStart: "High-trust iOS payments ",
+    headlineAccent: "built for speed.",
+    lede: "As Lead Designer on OPay: Beyond Banking (Apple App Store ID 1463776084), I designed the end-to-end native iOS product architecture across instant transfers, airtime & utility bills, OWealth savings, KYC tiering, and debit/virtual card management.",
+    role: "Lead Designer",
+    team: "Product Management · iOS & Android Engineering · UX Research",
+    scope:
+      "Native iOS UX · Apple HIG · Design System Components · Transfers, Bills, Cards & Savings",
+    platform: "Native iOS (App Store) & Mobile Web",
+    heroImage: `${assetBase}opay/ios-home.png`,
+    secondaryImage: `${assetBase}opay/ios-home.png`,
+    panoramaTitle: "OPay: Beyond Banking — Native iOS Experience",
+    panoramaLabel: "Apple HIG · Instant Transfers · OWealth Savings · Physical & Virtual Cards",
+    frictionTitle: "Legacy Transfer Latency & Fragmented Financial Tools",
+    resolutionTitle: "Apple HIG-Grounded Super-App Architecture",
+    resolutionBody: "Consolidated balance privacy, 1-tap transfers, pre-payment recipient verification, Face ID confirmation, and card freeze/limit controls into a fast, thumb-friendly native iOS system.",
+    problemStatement: "Everyday customers needed a single reliable mobile wallet for instant transfers, airtime/data, electricity/TV bills, savings, and online card payments—without the failed transactions and opaque fees common in legacy banking apps.",
+    mandateTitle:
+      "Design a fast, trustworthy native iOS banking experience across transfers, bills, savings, and cards.",
+    mandateBody:
+      "As Lead Designer, I owned the iOS information architecture, Apple Human Interface Guidelines alignment, component library, and high-trust error-prevention flows across the entire consumer app.",
+    audienceTitle: "Everyday mobile-first banking customers and digital shoppers",
+    audienceGoal: "I need to verify my recipient, see exact ₦0 fees, and finish a transfer or freeze my card in seconds—even on the move.",
+    personaQuotes: [
+      {
+        quote: "I want to know the exact recipient name before my money leaves—and never get stuck guessing if a transfer went through.",
+        name: "Chidi",
+        designation: "Daily Mobile Transfer User",
+      },
+      {
+        quote: "Paying for data, electricity, and Netflix virtual cards in the same app saves me from juggling three bank apps.",
+        name: "Ada",
+        designation: "Digital Commerce Customer",
+      },
+      {
+        quote: "When I misplace my debit card, I need a one-tap freeze right on the card screen without calling support.",
+        name: "Tunde",
+        designation: "OPay Debit Cardholder",
+      },
+    ],
+    ownershipPillars: [
+      [
+        "Apple HIG & Native iOS Craft",
+        "44pt+ tap targets, bottom-anchored confirmation sheets, native switches, and Face ID biometric gates.",
+      ],
+      [
+        "High-Trust Payment Guardrails",
+        "Inline recipient name verification, explicit ₦0 fee breakdowns, and instant receipt sharing.",
+      ],
+      [
+        "End-to-End Product Scope",
+        "Owned Home IA, To OPay / To Bank transfers, Airtime & Bills, OWealth savings, and Physical/Virtual Cards.",
+      ],
+    ],
+    discoverySummary:
+      "Partnered with UX Research and Engineering to audit high-frequency payment drop-offs, transfer anxiety points, and App Store user feedback across iOS releases.",
+    discoveryMethods: [
+      [
+        "High-Frequency Flow Audits",
+        "Mapped every tap from Home balance check to recipient verification, Face ID, and receipt sharing.",
+      ],
+      [
+        "Error & Recovery Mapping",
+        "Identified where KYC tier limits and network timeouts caused support tickets and designed clearer inline guidance.",
+      ],
+      [
+        "iOS Component Standardization",
+        "Aligned Figma mobile tokens with native iOS engineering components for consistent spacing and accessibility.",
+      ],
+    ],
+    figmaNotes: [
+      {
+        tone: "emerald",
+        tag: "Apple HIG",
+        text: "Bottom-anchored action sheets keep primary transfer CTAs effortlessly within thumb reach.",
+      },
+      {
+        tone: "amber",
+        tag: "Trust Pattern",
+        text: "Verify recipient full name inline before opening the Face ID confirmation sheet.",
+      },
+      {
+        tone: "sky",
+        tag: "Card Control",
+        text: "Keep the selected Physical or Virtual card visible directly above Freeze and Spend Limit controls.",
+      },
+      {
+        tone: "violet",
+        tag: "Privacy",
+        text: "One-tap balance masking (₦ ••••••) protects user privacy in crowded public spaces.",
+      },
+    ],
+    principles: [
+      [
+        "Verify before commitment",
+        "Always confirm recipient identity and exact fees before triggering Face ID.",
+      ],
+      [
+        "Privacy by default",
+        "Support instant balance hiding and biometric gating on card details.",
+      ],
+      [
+        "Thumb-first native ergonomics",
+        "Use native iOS tab bars, sheets, and 44pt+ hit targets for one-handed speed.",
+      ],
+      [
+        "Clear recovery states",
+        "Surface KYC tier status and instant transaction receipts so users never guess what happened.",
+      ],
+    ],
+    journeySummary:
+      "Every core financial action—from instant bank transfers to freezing a debit card—follows a predictable, low-friction native iOS loop.",
+    journeyFlow: [
+      {
+        step: "01",
+        stage: "Orient",
+        actor: "Mobile Customer",
+        userGoal: "Check available balance and pick a quick action",
+        frictionEliminated: "Balances and transfer shortcuts were buried in nested menus.",
+        uxResolution: "Home header card with privacy toggle + To OPay, To Bank, Withdraw CTAs.",
+        engineeringContract: "Balance mask state + live ledger sync",
+        touchpoints: ["Home Card", "Privacy Toggle", "Service Grid"],
+      },
+      {
+        step: "02",
+        stage: "Verify",
+        actor: "OPay iOS App",
+        userGoal: "Confirm recipient name and ₦0 fee before paying",
+        frictionEliminated: "Sending to the wrong account number caused irreversible errors.",
+        uxResolution: "Inline account resolution ('Verified: CHIDI OKAFOR') + confirmation sheet.",
+        engineeringContract: "Real-time NIP name enquiry API",
+        touchpoints: ["Bank Picker", "Name Lookup", "Confirm Sheet"],
+      },
+      {
+        step: "03",
+        stage: "Authorize",
+        actor: "Face ID + Core",
+        userGoal: "Complete payment or manage card security safely",
+        frictionEliminated: "Repeated password prompts slowed down repeat transfers.",
+        uxResolution: "Native Face ID sheet for transfers + instant Freeze/Limit toggles on Cards.",
+        engineeringContract: "LocalAuthentication Face ID + Card Control API",
+        touchpoints: ["Face ID Sheet", "Card Freeze", "Spend Limit"],
+      },
+      {
+        step: "04",
+        stage: "Confirm",
+        actor: "Mobile Customer",
+        userGoal: "Receive instant proof of payment and updated ledger",
+        frictionEliminated: "Users worried whether funds arrived during peak bank hours.",
+        uxResolution: "Immediate Success Receipt + live Recent Activity update.",
+        engineeringContract: "Deterministic receipt ID + push notification",
+        touchpoints: ["Success Receipt", "Recent Activity", "Share"],
+      },
+    ],
+    wireframes: [
+      { id: "01", title: "Home & Balance Privacy", caption: "Instant balance masking, primary transfer CTAs, and bill services.", layout: "dashboard" },
+      { id: "02", title: "Bank Transfer & Face ID Sheet", caption: "Inline recipient verification, ₦0 fee summary, and biometric pay.", layout: "drawer" },
+      { id: "03", title: "Physical & Virtual Card Controls", caption: "Freeze toggle, masked digits reveal, and daily spend limit slider.", layout: "split" },
+    ],
+    architecturalPivot: {
+      summary:
+        "Refocused the super-app Home around the 3 highest-frequency jobs (Transfers, Bills, Recent Activity) while keeping OWealth savings and Card controls one tap away in the native iOS tab bar.",
+      before: "Crowded promotional grid hiding core banking actions",
+      after: "Action-first iOS hierarchy with inline verification & biometric gates",
+    },
+    engineeringSummary:
+      "Partnered closely with iOS and backend engineers on native HIG components, Face ID flows, real-time account verification, and responsive mobile web parity.",
+    collabTracks: [
+      {
+        phase: "01 / iOS Design System",
+        title: "Standardized native mobile components",
+        detail: "Built reusable balance cards, bottom sheets, transaction rows, and 44pt+ accessible controls.",
+        deliverable: "OPay iOS Component Library",
+      },
+      {
+        phase: "02 / Core Payments",
+        title: "Designed Transfers, Bills & OWealth",
+        detail: "Unified P2P/bank transfers, airtime/utility cashback, and daily-interest savings.",
+        deliverable: "Shipped App Store Flows",
+      },
+      {
+        phase: "03 / Cards & Security",
+        title: "Shipped Physical & Virtual USD Cards",
+        detail: "Designed card ordering, instant freeze, spend limits, and biometric detail reveal.",
+        deliverable: "Card Management Suite",
+      },
+    ],
+    contractBridge: {
+      figmaTitle: "Apple HIG & iOS Spec",
+      codeTitle: "Native iOS Implementation",
+      figmaSpecs: [
+        ["Tap Targets", "44pt+ minimum across tab bar, chips & sheets"],
+        ["Privacy", "Instant balance mask + biometric card reveal"],
+        ["Verification", "Inline recipient name check prior to payment"],
+      ],
+      codeSpecs: [
+        ["Platform", "Native iOS (App Store ID 1463776084)"],
+        ["Auth", "LocalAuthentication Face ID + PIN fallback"],
+        ["Navigation", "4-tab native iOS TabView + modal sheets"],
+      ],
+    },
+    decisions: [
+      {
+        title: "Native iOS Home, Instant Transfers & Card Controls.",
+        body: "Structured around Apple HIG thumb-zone ergonomics—pairing one-tap balance privacy, inline recipient verification, Face ID payment sheets, and instant card freeze controls.",
+        badge: "App Store · Native iOS",
+        image: `${assetBase}opay/ios-home.png`,
+      },
+    ],
+    outcomes: [
+      [
+        "Shipped on Apple App Store",
+        "OPay: Beyond Banking (ID 1463776084) serving millions of daily payments",
+        "Transfers, bills, OWealth & cards",
+      ],
+      [
+        "High-trust payment UX",
+        "Inline recipient verification, ₦0 fee clarity & Face ID authorization",
+        "Reduced transfer uncertainty",
+      ],
+      [
+        "Apple HIG alignment",
+        "44pt+ touch targets, native sheets, switches & balance privacy masking",
+        "Scalable iOS component system",
+      ],
+    ],
+  },
+  {
     id: "advisor-copilot",
     tldr: {
       problem: "Wealth advisors lose hours stitching together CRM notes, brokerage drift, and DocuSign status before client reviews—while generic AI chatbots risk hallucinating numbers or violating FINRA rules.",

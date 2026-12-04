@@ -32,6 +32,35 @@ export interface UserFlow {
 }
 
 export const userFlows: Record<string, UserFlow> = {
+  opay: {
+    title: "High-trust iOS transfers, bills, and card controls.",
+    summary:
+      "Users move from Home balance orientation into instant bank transfers with live recipient verification, Face ID authorization, and instant receipt recovery—or manage debit & virtual cards in one tap.",
+    lanes: ["iOS User", "OPay iOS App", "Core Banking & Face ID"],
+    cols: 7,
+    nodes: [
+      { id: "start", type: "start", label: "Open OPay Home", col: 0, row: 0 },
+      { id: "orient", type: "system", label: "Check balance & services", col: 1, row: 1 },
+      { id: "action", type: "decision", label: "To Bank vs. Cards", col: 2, row: 0 },
+      { id: "verify", type: "system", label: "Verify account & ₦0 fee", col: 3, row: 2 },
+      { id: "faceid", type: "decision", label: "Face ID confirmation", col: 4, row: 2 },
+      { id: "cardctl", type: "step", label: "Freeze or set spend limit", col: 4, row: 1 },
+      { id: "end", type: "end", label: "Instant receipt & ledger", col: 6, row: 1 },
+    ],
+    edges: [
+      { from: "start", to: "orient" },
+      { from: "orient", to: "action" },
+      { from: "action", to: "verify", label: "Transfer" },
+      { from: "verify", to: "faceid" },
+      { from: "faceid", to: "end" },
+      { from: "action", to: "cardctl", label: "Cards" },
+      { from: "cardctl", to: "end" },
+    ],
+    paths: [
+      { id: "transfer", label: "Instant Bank Transfer", nodes: ["start", "orient", "action", "verify", "faceid", "end"] },
+      { id: "cards", label: "Card Freeze & Limits", nodes: ["start", "orient", "action", "cardctl", "end"] },
+    ],
+  },
   "advisor-copilot": {
     title: "Behavior-first conversational UX with 3-tier autonomy.",
     summary:
