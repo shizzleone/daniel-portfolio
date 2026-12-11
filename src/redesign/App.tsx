@@ -20,7 +20,6 @@ const clean = (s: string) => s.replace(/`/g, "")
 const pad = (n: number) => String(n).padStart(2, "0")
 
 const tintById: Record<string, string> = {
-  opay: "green",
   "advisor-copilot": "blue",
   tokenroute: "lilac",
   fingsight: "blue",
