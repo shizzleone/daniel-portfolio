@@ -151,7 +151,7 @@ export const assetBase = "/assets/"
 export const experienceTimeline = [
   {
     period: "Sep 2025 — Present",
-    role: "VP, Innovation & Design Operations",
+    role: "VP, Design Operations & Innovation, Cross-Risk UX",
     company: "JPMorgan Chase",
     focus:
       "Leading UX operations, AI-enabled design workflows, cross-org design governance, and platform delivery standards across enterprise product teams.",
@@ -180,9 +180,9 @@ export const experienceTimeline = [
   {
     period: "Mar 2020 — Apr 2021",
     role: "Product Designer",
-    company: "Dms Smith",
+    company: "DS Smith",
     focus:
-      "Led product discovery, information architecture, wireframing, and interactive prototyping for customer-facing digital products.",
+      "Created and reviewed digital and print layouts to brand and production standards, and coordinated photography, video, and creative deliverables with Marketing.",
   },
   {
     period: "Feb 2013 — Aug 2016",
@@ -192,11 +192,11 @@ export const experienceTimeline = [
       "Shaped digital banking journeys, customer onboarding flows, and multi-channel financial service interfaces.",
   },
   {
-    period: "Sep 2008 — Present",
-    role: "Principal Product Design Consultant",
-    company: "Independent Practice",
+    period: "Sep 2008 — 2013",
+    role: "UI/UX Designer",
+    company: "Independent Consulting",
     focus:
-      "Partnering with founders and engineering leaders to architect developer tools, SaaS platforms, design systems, and mobile products.",
+      "Led client discovery and designed user flows, prototypes, style guides, and reusable web patterns for clients.",
   },
 ]
 

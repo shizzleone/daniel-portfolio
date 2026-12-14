@@ -618,7 +618,7 @@ function Home() {
             </div>
             <div className="hx-card hx-card-b">
               <small>Currently</small>
-              <strong>VP, Innovation &amp; Design Operations</strong>
+              <strong>VP, Design Operations &amp; Innovation</strong>
               <span>JPMorgan Chase</span>
             </div>
           </div>
