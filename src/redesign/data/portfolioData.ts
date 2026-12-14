@@ -151,7 +151,7 @@ export const assetBase = "/assets/"
 export const experienceTimeline = [
   {
     period: "Sep 2025 — Present",
-    role: "VP, UX Operations & Innovation",
+    role: "VP, Innovation & Design Operations",
     company: "JPMorgan Chase",
     focus:
       "Leading UX operations, AI-enabled design workflows, cross-org design governance, and platform delivery standards across enterprise product teams.",
@@ -164,7 +164,14 @@ export const experienceTimeline = [
       "Directed product content strategy, design systems alignment, and end-to-end UX execution across regulated financial workflows.",
   },
   {
-    period: "Apr 2022 — Jun 2022",
+    period: "Jun 2022 — Oct 2023",
+    role: "Senior UI/UX Designer, Credit Risk",
+    company: "JPMorgan Chase",
+    focus:
+      "Translated enterprise credit risk requirements into flows, wireframes, and prototypes, and designed data-heavy, accessible patterns for complex risk workflows.",
+  },
+  {
+    period: "Apr 2021 — Jun 2022",
     role: "UI/UX Designer",
     company: "Photon Infotech",
     focus:
@@ -190,82 +197,6 @@ export const experienceTimeline = [
     company: "Independent Practice",
     focus:
       "Partnering with founders and engineering leaders to architect developer tools, SaaS platforms, design systems, and mobile products.",
-  },
-  {
-    id: "advisor-copilot",
-    index: "",
-    name: "Advisor Copilot",
-    codename: "Guided Advice Workspace",
-    category: "Conversational AI · Advisor productivity",
-    portfolioCategory: "Developer tools",
-    featured: false,
-    summary: "A transparent conversational copilot that helps advisors prepare, investigate, and act without losing human judgment.",
-    headlineStart: "Make complex advice feel ",
-    headlineAccent: "clear, explainable, and human.",
-    lede: "I designed the conversation model, AI behavior, and review moments for an advisor workflow that turns a question into a traceable next step.",
-    role: "Lead product designer · Conversational UX",
-    team: "Product · Research · Engineering · Compliance",
-    scope: "Conversation design · AI behavior · Trust patterns · Prototype",
-    platform: "Responsive web application",
-    heroImage: `${assetBase}rapidbi/canvas-agent-drawer.png`,
-    secondaryImage: `${assetBase}rapidbi/canvas-agent-drawer.png`,
-    liveUrl: "./advisor-copilot.html",
-    mandateTitle: "Help advisors move from intent to an informed next action.",
-    mandateBody: "The copilot should clarify ambiguous requests, show its evidence, state uncertainty, and keep the advisor in control of every consequential action.",
-    problemStatement: "Advisors lose time moving between research, policy, and client context. A conversational assistant can reduce that friction only if its behavior is predictable, reviewable, and easy to correct.",
-    frictionTitle: "Answers without context create risk",
-    resolutionTitle: "A guided conversation with visible guardrails",
-    resolutionBody: "The experience separates answer, evidence, suggested next step, and human approval so speed never comes at the expense of trust.",
-    panoramaTitle: "Advisor Copilot conversation workspace",
-    panoramaLabel: "Intent · Evidence · Clarification · Approval",
-    ownershipPillars: [
-      ["Conversation model", "Defined intent states, clarification prompts, response structures, and recovery paths."],
-      ["Trust behavior", "Made sources, confidence, uncertainty, and escalation visible at the moment of decision."],
-      ["Cross-functional alignment", "Turned research, product, compliance, and engineering constraints into testable interaction rules."],
-    ],
-    discoverySummary: "I mapped the advisor’s questions, decision points, and moments where an AI response could create false confidence. That work became a behavior framework rather than a collection of sample prompts.",
-    discoveryMethods: [
-      ["Intent mapping", "Grouped requests by goal, ambiguity, risk, and required evidence."],
-      ["Conversation states", "Defined clarify, answer, compare, handoff, and recover states."],
-      ["Trust review", "Marked where sources, assumptions, approval, and audit history must appear."],
-    ],
-    figmaNotes: [
-      { tone: "sky", tag: "Need", text: "Start with the client question, not the product taxonomy." },
-      { tone: "amber", tag: "Risk", text: "Never imply certainty when evidence is incomplete." },
-      { tone: "emerald", tag: "Opportunity", text: "Offer a next step the advisor can inspect before sending." },
-    ],
-    principles: [
-      ["Clarify before acting", "Ask one useful question when intent, client context, or risk is unclear."],
-      ["Show the why", "Pair recommendations with source context, assumptions, and relevant evidence."],
-      ["Keep the human in control", "Let advisors edit, reject, escalate, or hand off every consequential action."],
-    ],
-    journeySummary: "The conversation moves from question to clarified intent, evidence-backed response, editable recommendation, and explicit advisor approval.",
-    journeyFlow: [
-      { step: "01", stage: "Ask", actor: "Advisor", userGoal: "Describe the client question in natural language.", frictionEliminated: "Starting from rigid product menus.", uxResolution: "Open conversational entry with suggested intents and context chips.", engineeringContract: "Intent payload with confidence and missing-context fields.", touchpoints: ["Prompt composer", "Intent chips", "Context drawer"] },
-      { step: "02", stage: "Clarify", actor: "Copilot", userGoal: "Resolve ambiguity before an answer is generated.", frictionEliminated: "Confident answers to underspecified questions.", uxResolution: "Ask one focused follow-up and explain why it matters.", engineeringContract: "Clarification state with resumable conversation turn.", touchpoints: ["Follow-up card", "Why this matters", "Skip option"] },
-      { step: "03", stage: "Review", actor: "Advisor", userGoal: "Evaluate an answer and its supporting evidence.", frictionEliminated: "Untraceable generated guidance.", uxResolution: "Show answer, evidence, assumptions, and confidence as separate layers.", engineeringContract: "Citations and model metadata rendered beside response.", touchpoints: ["Evidence rail", "Confidence label", "Assumption chips"] },
-      { step: "04", stage: "Act", actor: "Advisor", userGoal: "Edit and approve the next client-ready action.", frictionEliminated: "Automation crossing a consequential boundary silently.", uxResolution: "Use an explicit review step before save, send, or handoff.", engineeringContract: "Approval event with audit record and reversible action.", touchpoints: ["Draft action", "Edit", "Approve / hand off"] },
-    ],
-    wireframes: [
-      { id: "01", title: "Conversation entry", caption: "A question-first starting point with context suggestions.", layout: "split" },
-      { id: "02", title: "Clarification state", caption: "One focused question keeps the advisor moving without guessing.", layout: "drawer" },
-      { id: "03", title: "Evidence-backed answer", caption: "Sources, assumptions, and confidence remain visible beside the response.", layout: "dashboard" },
-      { id: "04", title: "Human approval", caption: "The advisor edits or hands off the action before anything consequential happens.", layout: "grid" },
-    ],
-    architecturalPivot: { summary: "Move from chat as a text box to conversation as a governed workflow.", before: "Prompt → answer", after: "Intent → clarify → evidence → review → action" },
-    engineeringSummary: "I translated the behavior framework into states, response contracts, and review points engineers could implement and test.",
-    collabTracks: [
-      { phase: "Research", title: "Ground the assistant in real advisor questions", detail: "Partnered with research to identify high-frequency questions, ambiguity, and trust breaks.", deliverable: "Intent and evidence map" },
-      { phase: "Product", title: "Choose where AI should assist", detail: "Aligned on the moments where speed mattered and where advisor approval was mandatory.", deliverable: "Autonomy boundary map" },
-      { phase: "Engineering", title: "Make behavior buildable", detail: "Reviewed state transitions, fallbacks, citations, and audit events with the team.", deliverable: "Conversation state contract" },
-    ],
-    contractBridge: { figmaTitle: "Behavior framework", codeTitle: "Conversation states", figmaSpecs: [["Clarify", "Ask one focused question when required context is missing."], ["Evidence", "Show sources and assumptions beside generated guidance."]], codeSpecs: [["response.state", "clarify | answer | review | handoff"], ["approval.required", "true for client-ready or consequential actions"]] },
-    decisions: [
-      { title: "Clarification is a feature", body: "The assistant asks before it guesses, and explains why the question is needed.", badge: "01 · Behavior" },
-      { title: "Evidence is part of the answer", body: "Sources and assumptions stay adjacent to the recommendation instead of hiding behind a separate audit page.", badge: "02 · Trust" },
-      { title: "Approval is an interaction", body: "The advisor can edit, reject, or hand off a recommendation before it reaches a client or system of record.", badge: "03 · Control" },
-    ],
-    outcomes: [["Behavior framework", "A reusable model for intent, clarification, evidence, recovery, and handoff.", "Designed"], ["Working prototype", "A conversation flow that demonstrates trust and human oversight in context.", "Prototyped"], ["Team alignment", "Shared language for product, research, compliance, and engineering decisions.", "Aligned"]],
   },
 ]
 
@@ -800,7 +731,7 @@ export const portfolioProjects: CaseStudyProject[] = [
   },
   {
     id: "fingsight",
-    tldr: { problem: "Analysts use four separate tools to answer one risk question, and don't trust unsourced AI numbers.", bet: "Chat drives a live dashboard, with linked sources and a human approval before any action.", proof: "Working prototype: 4 risk views, an interactive world map, and a 3-step approval flow." },
+    tldr: { problem: "Analysts use four separate tools to answer one risk question, and don't trust unsourced AI numbers.", bet: "Chat drives a live dashboard, with linked sources and a human approval before any action.", proof: "Working prototype with 4 risk views and a 3-step approval flow, shaped in a 2-day discovery workshop and reviewed with about 15 people: PMs, regulatory analysts, and their managers in the middle office." },
     liveUrl: "./fingsight-prototype/index.html",
     index: "21",
     name: "FinSight",
@@ -812,9 +743,9 @@ export const portfolioProjects: CaseStudyProject[] = [
       "A risk assistant for analysts. Ask a question in plain English and get a map, key numbers, and a table, with a safe approval step before any action.",
     headlineStart: "Ask about risk, ",
     headlineAccent: "see the dashboard.",
-    lede: "I designed and built FinSight, a chat assistant paired with a live dashboard. It helps a risk manager go from a flagged anomaly to a reviewed, approved action in one screen.",
+    lede: "I designed and built FinSight, a chat assistant paired with a live dashboard. It helps a risk manager go from a flagged anomaly to a reviewed, approved action in one screen. It was inspired by problems I saw as a Senior UI/UX Designer in Credit Risk, and built independently with demo data.",
     role: "Lead Product Designer & Prototype Builder",
-    team: "Design & product",
+    team: "Me (design & build) · PMs, regulatory analysts & middle-office managers (discovery & reviews)",
     scope: "Chat + dashboard · World map · Approval flow · React prototype",
     platform: "Web Application",
     heroImage: `${assetBase}fingsight/hero-cover.png`,
@@ -856,7 +787,7 @@ export const portfolioProjects: CaseStudyProject[] = [
       ["Scope", "The answers use demo data. A real version needs live risk and trade feeds"],
     ],
     discoverySummary:
-      "What we learned from how risk analysts work today, and the design choice each finding led to.",
+      "What came out of a two-day product discovery workshop run over group calls, and the design choice each finding led to.",
     discoveryMethods: [
       ["Finding 1 · Too many tools", "Cross-cutting questions need several systems. Led to one dashboard that combines country, climate, credit, and trades."],
       ["Finding 2 · Trust comes from sources", "Analysts won't act on numbers they can't trace. Led to map tooltips with linked news and a clear 'where this came from' feel."],
@@ -936,27 +867,31 @@ export const portfolioProjects: CaseStudyProject[] = [
         title: "Chat plus a generated dashboard, not chat alone",
         body: "Chat alone hides the numbers. A dashboard alone forces filters. Together, a plain question drives a view you can scan and check.",
         badge: "Layout",
+        image: `${assetBase}fingsight/03-risk-dashboard.jpg`,
       },
       {
         title: "Every answer has the same shape",
         body: "A short answer, three key numbers, a map, a chart, a table, and next suggestions. Analysts learn it once and can scan any answer.",
         badge: "Response design",
+        image: `${assetBase}fingsight/04-ranked-chart-table.jpg`,
       },
       {
         title: "Earn trust by showing sources and asking for approval",
         body: "Map tooltips link to related news. Actions open a preview, then a three-step approval. The assistant never acts alone.",
         badge: "Trust",
+        image: `${assetBase}fingsight/05-workflow-preview.jpg`,
       },
       {
         title: "Hold back the suggestions until the user engages",
         body: "The first screen stays calm: a greeting and the flagged anomaly. Suggested views appear after the user says Yes.",
         badge: "Focus",
+        image: `${assetBase}fingsight/01-anomaly-greeting.jpg`,
       },
     ],
     outcomes: [
       ["Prototype", "Risk views you can open from chat", "4"],
       ["Prototype", "Steps in the approval flow", "3"],
-      ["Prototype", "Interactive world map with news drilldown", "1"],
+      ["Prototype sessions", "PMs, regulatory analysts, and middle-office managers who reviewed and tested the prototype", "~15"],
     ],
     problemStats: [
       { stat: "4", label: "Tools needed to answer one risk question" },
@@ -2929,7 +2864,7 @@ export const portfolioProjects: CaseStudyProject[] = [
     scope:
       "End-to-End Product Design · User Research · Mobile UX · Design System",
     platform: "iOS Mobile App",
-    heroImage: `${assetBase}shiftsnap/overview-barista-hd.jpg`,
+    heroImage: `${assetBase}shiftsnap/role-coverage-screens.png`,
     secondaryImage: `${assetBase}shiftsnap/shiftsnap-complete-user-experience-hd.png`,
     liveUrl: "/shiftsnap-prototype/index.html",
     panoramaTitle: "Complete User Experience",
@@ -4420,6 +4355,8 @@ const catalogJourneys: Record<
 }
 
 const generatedAudiences: Record<string, [string, string]> = {
+  tokenroute: ["Engineers and AI power users running several model providers", "I need to see cost, speed, and failures across every provider in one place, and know what a fallback will cost before it fires."],
+  fingsight: ["Risk analysts and portfolio managers", "I need to ask a risk question in plain language, see the evidence behind the answer, and approve any action before it happens."],
   rapidbi: ["Business analysts, data SMEs, and engineering teams", "I want to describe a chart in plain English or refine it by hand—and trust that every number uses governed, real data."],
   shiftsnap: ["Hourly employees and store managers", "I need to see the right shift, request a change, and know when the schedule is confirmed."],
   "navflow-ai": ["Workflow authors and operations leads", "I need to turn a business process into a reviewable flow without losing control of what automation will do."],
@@ -4632,21 +4569,8 @@ const generatedProjects: CaseStudyProject[] = rawCatalog.map((item) => {
       item.decisions[2]?.[1] ?? "Partnered with engineering on tokenized specs, responsive rules, and an interactive prototype.",
     ],
   ],
-  discoverySummary: `Working alongside our UX researchers, we audited the end-to-end workflow for ${item.name} and mapped where users lost context across ${item.scope.toLowerCase()}.`,
-  discoveryMethods: [
-    [
-      "Journey & Task Audit",
-      "Mapped every critical decision from initial entry to verified completion.",
-    ],
-    [
-      "System & State Inventory",
-      "Documented data dependencies, edge cases, and role permissions with engineers.",
-    ],
-    [
-      "Comparative UX Review",
-      "Established clear hierarchy rules so primary actions and supporting evidence stay connected.",
-    ],
-  ],
+  discoverySummary: "",
+  discoveryMethods: [],
   figmaNotes: [
     {
       tone: "amber",
@@ -4686,24 +4610,7 @@ const generatedProjects: CaseStudyProject[] = rawCatalog.map((item) => {
       response: "Pair every high-level signal with the evidence needed to act.",
     },
   ],
-  principles: [
-    [
-      "Orient immediately",
-      "Establish status, scope, and primary actions on the first viewport.",
-    ],
-    [
-      "Progressive disclosure",
-      "Keep common tasks effortless while revealing advanced controls in context.",
-    ],
-    [
-      "Visible state transitions",
-      "Ensure pending, active, and completed states are unmistakable.",
-    ],
-    [
-      "Built for engineering scale",
-      "Use semantic tokens and repeatable component contracts across all breakpoints.",
-    ],
-  ],
+  principles: [],
   journeySummary: `I mapped the 5-stage user and system journey for ${item.name} in FigJam so design, research, and engineering worked from one shared blueprint.`,
   journeyFlow: (catalogJourneys[item.id] ?? [
     [
@@ -4791,11 +4698,11 @@ const generatedProjects: CaseStudyProject[] = rawCatalog.map((item) => {
     },
   ],
   architecturalPivot: {
-    summary: `During joint reviews with engineering on ${item.name}, we consolidated fragmented sub-screens into a connected overview-to-detail architecture so users never lose their active context.`,
-    before: "Disconnected multi-page steps",
-    after: "Connected workspace with persistent context",
+    summary: "",
+    before: "",
+    after: "",
   },
-  engineeringSummary: `I partnered with engineers to translate the design direction for ${item.name} into clear component contracts, responsive layout rules, and accessible state semantics.`,
+  engineeringSummary: `The design direction for ${item.name} is captured as clear component rules, responsive layout behavior, and accessible states.`,
   collabTracks: [
     {
       phase: "01 / Architecture",
@@ -4845,26 +4752,10 @@ const generatedProjects: CaseStudyProject[] = rawCatalog.map((item) => {
   decisions: item.decisions.map(([title, body], idx) => ({
     title,
     body,
-    badge: `0${idx + 1} · Core Capability`,
+    badge: `Core Capability`,
     image: screens[idx],
   })),
-  outcomes: [
-    [
-      "Clarity on load",
-      item.decisions[0]?.[0] || "Clear primary hierarchy",
-      "Immediate user orientation",
-    ],
-    [
-      "Connected workflow",
-      item.decisions[1]?.[0] || "Seamless summary-to-detail flow",
-      "Zero context loss",
-    ],
-    [
-      "System durability",
-      item.decisions[2]?.[0] || "Reusable component architecture",
-      "Production-ready delivery",
-    ],
-  ],
+  outcomes: [],
   }
 })
 

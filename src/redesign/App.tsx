@@ -550,9 +550,9 @@ const ticker = [
 ]
 
 const roles = [
-  "Lead Designer",
+  "Design Leader",
   "Product Strategist",
-  "UX Operations Lead",
+  "Design Operations Lead",
   "Systems Thinker",
 ]
 
@@ -618,7 +618,7 @@ function Home() {
             </div>
             <div className="hx-card hx-card-b">
               <small>Currently</small>
-              <strong>VP, UX Operations &amp; Innovation</strong>
+              <strong>VP, Innovation &amp; Design Operations</strong>
               <span>JPMorgan Chase</span>
             </div>
           </div>
@@ -731,8 +731,8 @@ function Home() {
                     <p>{p.summary}</p>
                     {p.outcomes && p.outcomes.length > 0 && (
                       <div className="card-metrics-row">
-                        {p.outcomes.slice(0, 2).map(([k, , val]) => (
-                          <span key={k} className="card-metric-chip">
+                        {p.outcomes.slice(0, 2).map(([k, , val], i) => (
+                          <span key={`${k}-${i}`} className="card-metric-chip">
                             <strong>{val}</strong> · {k}
                           </span>
                         ))}
@@ -993,14 +993,22 @@ function isEmbeddablePrototype(url?: string): boolean {
 
 function ProjectPage({ project }: { project: CaseStudyProject }) {
   const flow = userFlows[project.id]
-  const sections: [string, string][] = [
-    ["overview", "Overview"],
-    ["problem", "Challenge"],
-    ["discovery", "Research & Insights"],
-    ["process", "Flow & Architecture"],
-    ["final-design", "The Solution"],
-    ["results", "Impact & Outcomes"],
-  ]
+  // Archive projects without a flow, pivot or principles would render an empty section.
+  const hasProcess =
+    project.id === "shiftsnap" ||
+    !!flow ||
+    !!project.architecturalPivot.before ||
+    project.principles.length > 0
+  const sections: [string, string][] = (
+    [
+      ["overview", "Overview"],
+      ["problem", "Challenge"],
+      ["discovery", "Research & Insights"],
+      ["process", "Flow & Architecture"],
+      ["final-design", "The Solution"],
+      ["results", "Impact & Outcomes"],
+    ] as [string, string][]
+  ).filter(([id]) => id !== "process" || hasProcess)
   const num = (id: string) => sections.findIndex(([s]) => s === id) + 1
   const [active, setActive] = useState("overview")
   const [heroView, setHeroView] = useState<"screen" | "sandbox">("screen")
@@ -1337,10 +1345,12 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                   <span className="cs-tldr-tag">My bet</span>
                   <p>{t.bet}</p>
                 </div>
+                {t.proof && (
                 <div className="cs-tldr-item">
                   <span className="cs-tldr-tag">The proof</span>
                   <p>{t.proof}</p>
                 </div>
+                )}
                 <div className="cs-tldr-meta">
                   <span><b>Role</b> {project.role}</span>
                   <span><b>Scope</b> {project.scope}</span>
@@ -1385,8 +1395,8 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
             <>
               {project.outcomes && project.outcomes.length > 0 && (
                 <div className="cs-impact-strip" aria-label="Key Outcomes & Impact">
-                  {project.outcomes.map(([k, v, d]) => (
-                    <div key={k} className="cs-impact-card">
+                  {project.outcomes.map(([k, v, d], i) => (
+                    <div key={`${k}-${i}`} className="cs-impact-card">
                       <span className="cs-impact-tag">{k}</span>
                       <strong className="cs-impact-val">{d}</strong>
                       <p className="cs-impact-desc">{v}</p>
@@ -1464,7 +1474,7 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
           id="discovery"
           n={num("discovery")}
           label="Research & Discovery"
-          title={project.id === "shiftsnap" ? "Research & Discovery" : "User needs, research methods, and key insights."}
+          title={project.id === "shiftsnap" ? "Research & Discovery" : project.discoveryMethods.length ? "User needs, research methods, and key insights." : "Who it's for and what they need."}
           intro={project.id === "shiftsnap" ? undefined : project.discoverySummary}
         >
           {project.id === "shiftsnap" ? (
@@ -1622,6 +1632,7 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                 <p className="persona-goal">{project.audienceGoal ?? project.journeyFlow[0]?.userGoal ?? project.discoverySummary}</p>
               </div>
 
+              {project.discoveryMethods.length > 0 && (
               <div className="tiles tiles-3 cs-overview-pillars">
                 {project.discoveryMethods.map(([t, d], i) => (
                   <div key={t} className="tile">
@@ -1631,15 +1642,17 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                   </div>
                 ))}
               </div>
+              )}
             </>
           )}
         </Section>
 
+        {hasProcess && (
         <Section
           id="process"
           n={num("process")}
           label="Design Process & Architecture"
-          title={project.id === "shiftsnap" ? "Information Architecture & Design System" : "System flow, architectural pivot, and guiding principles."}
+          title={project.id === "shiftsnap" ? "Information Architecture & Design System" : project.principles.length ? "System flow, architectural pivot, and guiding principles." : "How the flow fits together."}
           intro={project.id === "shiftsnap" ? "Mapping the dual-role workflow across lanes clarifies exactly where employee self-service ends and manager oversight begins." : project.architecturalPivot.summary}
         >
           {project.id === "shiftsnap" ? (
@@ -1800,6 +1813,7 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                 </div>
               )}
 
+              {project.architecturalPivot.before && (
               <div className="pivot">
                 <div>
                   <small>Before · Legacy Approach</small>
@@ -1813,7 +1827,9 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                   <p>{project.architecturalPivot.after}</p>
                 </div>
               </div>
+              )}
 
+              {project.principles.length > 0 && (
               <ol className="principles">
                 {project.principles.map(([t, d], i) => (
                   <li key={t}>
@@ -1823,16 +1839,18 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                   </li>
                 ))}
               </ol>
+              )}
             </>
           )}
         </Section>
+        )}
 
         <Section
           id="final-design"
           n={num("final-design")}
           label="The Solution · Final Design & Key Screens"
           title={project.id === "shiftsnap" ? "Key Features & Complete User Experience" : "High-fidelity screens, interaction states, and key features."}
-          intro={project.id === "shiftsnap" ? "From authentication to advanced manager tools, every screen is crafted to deliver a seamless, intuitive experience for both team members and managers." : "Every screen translates research insights and user needs into clear visual hierarchy, intuitive interaction patterns, and production-ready design craft."}
+          intro={project.id === "shiftsnap" ? "From authentication to advanced manager tools, every screen is crafted to deliver a seamless, intuitive experience for both team members and managers." : "The key screens, and the design decision behind each one."}
         >
           {project.id === "shiftsnap" ? (
             <div className="shiftsnap-solution-block">
@@ -2015,7 +2033,7 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                   <li key={d.title}>
                     <div className="decision-copy">
                       <span className="tile-no">
-                        {pad(i + 1)} · {d.badge}
+                        {pad(i + 1)} · {d.badge.replace(/^\d+\s·\s/, "")}
                       </span>
                       <h3>{d.title}</h3>
                       <p>{d.body}</p>
@@ -2027,7 +2045,7 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                           setLightbox({
                             src: d.image!,
                             caption: d.title,
-                            badge: `${pad(i + 1)} · ${d.badge}`,
+                            badge: `${pad(i + 1)} · ${d.badge.replace(/^\d+\s·\s/, "")}`,
                           })
                         }
                       >
@@ -2090,7 +2108,7 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
           id="results"
           n={num("results")}
           label="Impact & Outcomes"
-          title={project.id === "shiftsnap" ? "Design Process, Impact & Learnings" : "Measurable outcomes, validation, and design leadership reflection."}
+          title={project.id === "shiftsnap" ? "Design Process, Impact & Learnings" : "Outcomes, validation, and reflection."}
           intro={project.engineeringSummary}
         >
           {project.id === "shiftsnap" ? (
@@ -2234,7 +2252,7 @@ function ProjectPage({ project }: { project: CaseStudyProject }) {
                 <span className="eyebrow">Closing Reflection &amp; Skills Alignment</span>
                 <h3>How {project.name} reflects my product design leadership</h3>
                 <p>
-                  {project.lede} By pairing in-depth user insights with iterative prototyping and clear design foundations, we shipped a cohesive {project.platform.toLowerCase()} that eliminates user friction and drives measurable business impact.
+                  {project.lede} Pairing user insight with iterative prototyping and clear design foundations, the work comes together as one cohesive {project.platform.toLowerCase()}, ready for engineering and validation.
                 </p>
               </div>
               <div className="cs-closing-meta">
