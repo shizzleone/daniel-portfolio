@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react"
 import {
   allCaseStudies,
   experienceTimeline,
@@ -13,6 +13,7 @@ import { Sparkle, SparkLabel, Squiggle, Typed } from "./components/Decor"
 
 const RESUME = "https://danieljohnson.bio/assets/daniel-johnson-resume.pdf"
 const EMAIL = "folaseyi@gmail.com"
+const PORTFOLIO_PASSWORD = "Daniel2026"
 const LINKEDIN = "https://www.linkedin.com/in/dannyshizzle"
 const PORTRAIT = "/daniel-johnson-cutout.webp"
 const ABOUT_PORTRAIT = "/daniel-johnson-about.webp"
@@ -66,6 +67,66 @@ const scrollToId = (id: string) =>
   document
     .getElementById(id)
     ?.scrollIntoView({ behavior: "smooth", block: "start" })
+
+function hasPortfolioAccess() {
+  try {
+    return sessionStorage.getItem("daniel-projects-unlocked") === "true"
+  } catch {
+    return false
+  }
+}
+
+function PortfolioGate({ onUnlock }: { onUnlock: () => void }) {
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (password === PORTFOLIO_PASSWORD) {
+      try {
+        sessionStorage.setItem("daniel-projects-unlocked", "true")
+      } catch {
+        /* access can still continue for this session */
+      }
+      onUnlock()
+      return
+    }
+    setError("That password doesn’t match. Please try again.")
+    setPassword("")
+  }
+  return (
+    <section className="portfolio-gate shell" aria-labelledby="gate-title">
+      <Icon name="lock" size={28} />
+      <span className="eyebrow">Private work</span>
+      <h2 id="gate-title">The work is available by request.</h2>
+      <p>Enter the portfolio password to view case studies and prototypes.</p>
+      <form onSubmit={submit}>
+        <label htmlFor="portfolio-password">Portfolio password</label>
+        <div className="gate-row">
+          <input
+            id="portfolio-password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            aria-invalid={Boolean(error)}
+          />
+          <button className="btn btn-mint" type="submit">
+            Unlock work <Icon name="arrow-up-right" size={15} />
+          </button>
+        </div>
+        {error && (
+          <p className="gate-error" role="alert">
+            {error}
+          </p>
+        )}
+      </form>
+      <a className="text-link" href={`mailto:${EMAIL}?subject=Portfolio%20access`}>
+        Request access <Icon name="mail" size={15} />
+      </a>
+    </section>
+  )
+}
 
 function CommandPalette({
   open,
@@ -268,6 +329,7 @@ export default function App() {
   const [theme, setTheme] = useState<"light" | "dark">(readTheme)
   const [menuOpen, setMenuOpen] = useState(false)
   const [cmdOpen, setCmdOpen] = useState(false)
+  const [portfolioAccess, setPortfolioAccess] = useState(hasPortfolioAccess)
   const [pendingAnchor, setPendingAnchor] = useState<string | null>(null)
 
   useEffect(() => {
@@ -460,7 +522,11 @@ export default function App() {
 
       <main id="main">
         {project ? (
-          <ProjectPage key={project.id} project={project} />
+          portfolioAccess ? (
+            <ProjectPage key={project.id} project={project} />
+          ) : (
+            <PortfolioGate onUnlock={() => setPortfolioAccess(true)} />
+          )
         ) : route.name === "about" ? (
           <About />
         ) : (
