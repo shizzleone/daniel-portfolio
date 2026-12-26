@@ -4271,6 +4271,17 @@ html body .stage-about .stage-lede {
   .bonus-prototype-card img { width: 72px; height: 60px; }
   .bonus-prototype-card a { grid-column: 1 / -1; justify-self: start; }
 }
+.bonus-prototypes { display: grid; gap: 18px; margin: 36px 0 24px; }
+.bonus-prototypes .bonus-prototype-card { width: 100%; margin: 0 auto; }
+.bonus-prototype-card img { width: 120px; height: 78px; border-radius: 12px; object-fit: cover; }
+@media (max-width: 640px) {
+  .bonus-prototype-card img { width: 72px; height: 60px; }
+}
+@media (min-width: 1000px) {
+  .bonus-prototypes { grid-template-columns: 1fr 1fr; }
+  .bonus-prototypes .bonus-prototype-card { grid-template-columns: 120px 1fr; align-content: space-between; max-width: none; }
+  .bonus-prototypes .bonus-prototype-card a { grid-column: 2; justify-self: start; }
+}
 .archive-toggle-btn {
   display: inline-flex;
   align-items: center;

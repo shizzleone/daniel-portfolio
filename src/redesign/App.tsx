@@ -956,25 +956,44 @@ function Home() {
             </button>
           </div>
         )}
-        <div className="bonus-prototype-card">
-          <div className="bonus-prototype-thumb" role="img" aria-label="Pando animated widget library">
-            <span className="bonus-thumb-mark">P</span>
-            <span className="bonus-thumb-lines"><i /><i /><i /></span>
+        <div className="bonus-prototypes">
+          <div className="bonus-prototype-card">
+            <div className="bonus-prototype-thumb" role="img" aria-label="Pando animated widget library">
+              <span className="bonus-thumb-mark">P</span>
+              <span className="bonus-thumb-lines"><i /><i /><i /></span>
+            </div>
+            <div>
+              <span className="card-cat">Bonus prototype</span>
+              <h3>Pando</h3>
+              <p>366 animated React widgets with live previews, themes, documentation, and code view.</p>
+            </div>
+            <a
+              className="btn btn-mint archive-toggle-btn"
+              href="./pando-demo/index.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open Pando
+              <Icon name="arrow-up-right" size={14} />
+            </a>
           </div>
-          <div>
-            <span className="card-cat">Bonus prototype</span>
-            <h3>Pando</h3>
-            <p>366 animated React widgets with live previews, themes, documentation, and code view.</p>
+          <div className="bonus-prototype-card">
+            <img src="./autohdr/brand/share.jpg" alt="A house at twilight in the AutoHDR feed" loading="lazy" />
+            <div>
+              <span className="card-cat">Design concept</span>
+              <h3>AutoHDR</h3>
+              <p>A redesigned photo feed, tool pages and leaderboard for real estate photographers. Built for AutoHDR’s UI/UX bounty.</p>
+            </div>
+            <a
+              className="btn btn-mint archive-toggle-btn"
+              href="./autohdr/index.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open AutoHDR
+              <Icon name="arrow-up-right" size={14} />
+            </a>
           </div>
-          <a
-            className="btn btn-mint archive-toggle-btn"
-            href="./pando-demo/index.html"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open Pando
-            <Icon name="arrow-up-right" size={14} />
-          </a>
         </div>
       </section>
 
